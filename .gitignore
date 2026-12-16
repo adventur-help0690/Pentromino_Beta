@@ -1,0 +1,7 @@
+/.vscode
+*.jpg
+*.png
+*.gif
+*.ico
+*.log
+!profile.png
