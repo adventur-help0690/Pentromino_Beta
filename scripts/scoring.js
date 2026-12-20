@@ -12,16 +12,16 @@ function clearLines(spin = null, isTSpin = false) {
     let lineClearPoints = 0;
     const allClear = cleared > 0 && board.every(row => row.every(cell => cell === null));
     let baseClearPoints = 0;
-    const b2bEligible = cleared > 0 && (cleared === 4 || spin !== null || allClear);
+    const b2bEligible = cleared > 0 && (cleared >= 4 || spin !== null || allClear);
 
     if (isTSpin) {
         const spinPoints = spin === "Mini T-spin"
-            ? [100, 200, 400, 0]
-            : [400, 800, 1200, 1600];
+            ? [100, 200, 400, 0, 0]
+            : [400, 800, 1200, 1600, 1600];
         baseClearPoints = spinPoints[cleared];
     } else if (cleared > 0) {
-        const points = [0, 100, 300, 500, 800];
-        baseClearPoints = points[cleared] || points[4];
+        const points = [0, 100, 300, 500, 800, 1000];
+        baseClearPoints = points[cleared] || points[5];
     }
 
     if (cleared > 0) {
@@ -45,7 +45,7 @@ function clearLines(spin = null, isTSpin = false) {
 
     if (cleared > 0) {
         if (allClear) {
-            const allClearPoints = [0, 800, 1200, 1800, 2000][cleared] * level;
+            const allClearPoints = [0, 800, 1200, 1800, 2000, 2200][cleared] * level;
             lineClearPoints += allClearPoints;
             score += allClearPoints;
         }
@@ -62,10 +62,10 @@ function clearLines(spin = null, isTSpin = false) {
 }
 
 function showActionText(cleared, spin, allClear = false, pieceType = null) {
-    const lineNames = ["", "Single", "Double", "Triple", "Tetris"];
-    setActionText(lineActionElement, cleared > 0 ? lineNames[cleared] || "Tetris" : "");
+    const lineNames = ["", "Single", "Double", "Triple", "Tetris", "Pentris"];
+    setActionText(lineActionElement, cleared > 0 ? lineNames[cleared] || "Pentris" : "");
     setActionText(spinActionElement, spin || "");
-    spinActionElement.style.color = spin && pieceType ? COLORS[pieceType] : "";
+    spinActionElement.style.color = spin && pieceType ? (PIECE_COLORS[pieceType] || COLORS.G) : "";
     setActionText(comboActionElement, comboCount > 0 ? `#${comboCount} Combo` : "");
     b2bActionElement.classList.remove("action-fade");
     b2bActionElement.style.opacity = "";

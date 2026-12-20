@@ -71,6 +71,15 @@ function startGame() {
 function beginGame() {
     document.querySelector(".viewport-controls").hidden = true;
     board = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+    if (testing && testBoard.length > 0) {
+        testBoard.slice(0, VISIBLE_ROWS).forEach((row, visibleIndex) => {
+            for (let x = 0; x < COLS; x++) {
+                const type = row[x];
+                board[HIDDEN_ROWS + visibleIndex][x] =
+                    type && type !== "0" ? type : null;
+            }
+        });
+    }
     bag = [];
     queue = [];
     heldPiece = null;

@@ -12,6 +12,10 @@ function refillBag() {
 }
 
 function takeFromBag() {
+    if (testing && testBag.length > 0) {
+        const testPiece = testBag.shift();
+        if (testPiece && PIECES[testPiece]) return testPiece;
+    }
     if (bag.length === 0) refillBag();
     return bag.shift();
 }

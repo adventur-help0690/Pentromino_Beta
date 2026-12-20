@@ -5,6 +5,8 @@
 const boardCanvas = document.getElementById("board");
 const boardContext = boardCanvas.getContext("2d");
 document.documentElement.style.setProperty("--decay-duration", `${DECAY_DURATION_MS}ms`);
+boardCanvas.width = COLS * CELL_SIZE;
+boardCanvas.height = VISIBLE_ROWS * CELL_SIZE;
 const holdCanvas = document.getElementById("hold");
 const holdContext = holdCanvas.getContext("2d");
 const nextContainer = document.getElementById("next");

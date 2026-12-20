@@ -2,15 +2,15 @@
 // 1. CONFIGURATION
 // =================================================================================
 
-const COLS = 10;
-const VISIBLE_ROWS = 20;
+const COLS = 13;
+const VISIBLE_ROWS = 26;
 const HIDDEN_ROWS = 20;
 const ROWS = VISIBLE_ROWS + HIDDEN_ROWS;
 const CELL_SIZE = 30;
 const FRAME_MS = 1000 / 60;
 const LOCK_DELAY_MS = 500;
 const MAX_LOCK_RESETS = 15;
-const PREVIEW_COUNT = 5;
+const PREVIEW_COUNT = 4;
 // Handlings
 const ARR_FRAMES = 0.6;
 const DAS_FRAMES = 8;
@@ -20,30 +20,63 @@ const DECAY_DURATION_MS = 3000; // For fading effects of action text and perfect
 const COUNTDOWN_SECONDS = 3;
 
 const COLORS = {
-    I: "#35c9d0",
-    J: "#4b68e8",
-    L: "#f39a38",
-    O: "#f2d13d",
-    S: "#58c85b",
-    T: "#ad62d5",
-    Z: "#e65353",
-    G: "#808080" // Garbage minos
+    CYAN: "#35c9d0",
+    BLUE: "#4b68e8",
+    ORNGE: "#f39a38",
+    YELOW: "#f2d13d",
+    GREEN: "#58c85b",
+    PRPLE: "#ad62d5",
+    RED: "#e65353",
+    G: "#808080" // Garbage
 };
 
+const PIECE_COLORS = {
+    B: COLORS["YELOW"],
+    F: COLORS["PRPLE"],
+    H: COLORS["YELOW"],
+    I: COLORS["CYAN"],
+    J: COLORS["BLUE"],
+    K: COLORS["GREEN"],
+    L: COLORS["ORNGE"],
+    N: COLORS["BLUE"],
+    P: COLORS["ORNGE"],
+    R: COLORS["CYAN"],
+    S: COLORS["GREEN"],
+    T: COLORS["PRPLE"],
+    U: COLORS["RED"],
+    V: COLORS["BLUE"],
+    W: COLORS["PRPLE"],
+    X: COLORS["YELOW"],
+    Y: COLORS["ORNGE"],
+    Z: COLORS["RED"]
+}
+
+// Certain pieces that have their name in Tetros. When in Pentos, usually have 5 in it's name
 const PIECES = {
-    I: [[0, 1], [1, 1], [2, 1], [3, 1]],
-    J: [[0, 0], [0, 1], [1, 1], [2, 1]],
-    L: [[2, 0], [0, 1], [1, 1], [2, 1]],
-    O: [[1, 0], [2, 0], [1, 1], [2, 1]],
-    S: [[1, 0], [2, 0], [0, 1], [1, 1]],
-    T: [[1, 0], [0, 1], [1, 1], [2, 1]],
-    Z: [[0, 0], [1, 0], [1, 1], [2, 1]]
+    B: [[0, 1], [0, 2], [1, 0], [1, 1], [1, 2]],
+    F: [[0, 1], [1, 1], [1, 2], [2, 0], [2, 1]],
+    H: [[0, 2], [0, 3], [1, 0], [1, 1], [1, 2]],
+    I: [[0, 0], [0, 1], [0, 2], [0, 3], [0, 4]],  // I5
+    J: [[0, 0], [1, 0], [1, 1], [1, 2], [1, 3]],  // J5
+    K: [[0, 1], [1, 0], [1, 1], [2, 1], [2, 2]],
+    L: [[0, 3], [1, 0], [1, 1], [1, 2], [1, 3]],  // L5
+    N: [[0, 0], [0, 1], [1, 1], [1, 2], [1, 3]],
+    P: [[0, 0], [0, 1], [1, 0], [1, 1], [1, 2]],
+    R: [[0, 1], [1, 0], [1, 1], [1, 2], [1, 3]],
+    S: [[0, 1], [0, 2], [1, 1], [2, 0], [2, 1]],  // S5
+    T: [[0, 1], [1, 1], [2, 0], [2, 1], [2, 2]],  // T5
+    U: [[0, 0], [0, 2], [1, 0], [1, 1], [1, 2]],
+    V: [[0, 2], [1, 2], [2, 0], [2, 1], [2, 2]],
+    W: [[0, 2], [1, 1], [1, 2], [2, 0], [2, 1]],
+    X: [[0, 1], [1, 0], [1, 1], [1, 2], [2, 1]],
+    Y: [[0, 2], [1, 0], [1, 1], [1, 2], [1, 3]],
+    Z: [[0, 0], [0, 1], [1, 1], [2, 1], [2, 2]]   // Z5
 };
 
 const GRAVITY_FRAMES = [60, 48, 38, 30, 24, 19, 15, 12, 9, 7, 5, 4, 3, 2, 1];
 
 // SRS kick offsets use positive Y upward; convert to canvas coordinates on use.
-const JLSTZ_KICKS = {
+const OTHER_KICKS = {
     "0>1": [[0, 0], [-1, 0], [-1, 1], [0, -2], [-1, -2]],
     "1>0": [[0, 0], [1, 0], [1, -1], [0, 2], [1, 2]],
     "1>2": [[0, 0], [1, 0], [1, -1], [0, 2], [1, 2]],
@@ -73,3 +106,33 @@ const ROTATION_180_KICKS = {
 };
 
 
+const testing = false;
+let testBoard = [
+    "0000000000000",
+    "0000000000000",
+    "0000000000000",
+    "0000000000000",
+    "0000000000000",
+    "0000000000000",
+    "0000000000000",
+    "0000000000000",
+    "0000000000000",
+    "0000000000000",
+    "0000000000000",
+    "0000000000000",
+    "0000000000000",
+    "0000000000000",
+    "0000000000000",
+    "0000000000000",
+    "0000000000000",
+    "0000000000000",
+    "0000000000000",
+    "0000000000000",
+    "0000000000000",
+    "0000000000000",
+    "0000000000000",
+    "0000000000000",
+    "0000000000000",
+    "0000000000000",
+]
+const testBag = [""]

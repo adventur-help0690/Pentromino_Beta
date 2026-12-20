@@ -6,8 +6,8 @@
     color-scheme: dark;
     font-family: Arial, Helvetica, sans-serif;
     --side-width: clamp(124px, 17vw, 164px);
-    --playfield-height: min(calc(100vh - 128px), 600px);
-    --playfield-width: min(calc(50vh - 64px), calc(100vw - var(--side-width) - var(--side-width) - 48px), 300px);
+    --playfield-height: min(calc(100vh - 128px), 780px);
+    --playfield-width: min(calc(50vh - 64px), calc(100vw - var(--side-width) - var(--side-width) - 48px), 390px);
     --rail-width: 36px;
     --frame-blue: #5e5aff;
     --frame-shadow: #2622a9;

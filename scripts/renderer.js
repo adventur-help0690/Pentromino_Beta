@@ -17,7 +17,7 @@ function drawCell(context, x, y, type, size) {
             size
         );
     } else {
-        context.fillStyle = COLORS[type];
+        context.fillStyle = PIECE_COLORS[type] || COLORS.G;
         context.fillRect(x * size + 1, y * size + 1, size - 2, size - 2);
         context.fillStyle = "#ffffff30";
         context.fillRect(x * size + 2, y * size + 2, size - 4, Math.max(2, size * 0.12));
@@ -62,7 +62,7 @@ function renderBoard() {
 
 }
 
-function drawPreview(context, canvas, type, color = COLORS[type], spriteType = type) {
+function drawPreview(context, canvas, type, color = PIECE_COLORS[type] || COLORS.G, spriteType = type) {
     context.clearRect(0, 0, canvas.width, canvas.height);
     if (!type) return;
     const cells = PIECES[type];
@@ -95,7 +95,7 @@ function drawPreview(context, canvas, type, color = COLORS[type], spriteType = t
 }
 
 function renderHold() {
-    drawPreview(holdContext, holdCanvas, heldPiece, canHold ? COLORS[heldPiece] : COLORS.G,
+    drawPreview(holdContext, holdCanvas, heldPiece, canHold ? (PIECE_COLORS[heldPiece] || COLORS.G) : COLORS.G,
         canHold ? heldPiece : "G");
 }
 

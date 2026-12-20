@@ -5,7 +5,9 @@
 const PREFERENCES_STORAGE_KEY = "tetris.preferences";
 const MAX_IMAGE_FILE_SIZE = 1024 * 1024;
 const MAX_PREFERENCES_STORAGE_CHARS = 2 * 1024 * 1024;
-const SPRITE_ORDER = { Z: 0, L: 1, O: 2, S: 3, I: 4, J: 5, T: 6, G: 7 };
+const SPRITE_ORDER = Object.fromEntries(
+    [...Object.keys(PIECES), "G"].map((type, index) => [type, index])
+);
 const DEFAULT_PREFERENCES = {
     handling: {
         das: DAS_FRAMES,
@@ -41,7 +43,6 @@ const KEYBINDING_ACTIONS = [
     { id: "hardDrop", label: "Hard drop" },
     { id: "hold", label: "Hold piece" }
 ];
-const PIECE_TYPES = ["I", "J", "L", "O", "S", "T", "Z"];
 let gamePreferences = {
     handling: { ...DEFAULT_PREFERENCES.handling },
     display: { ...DEFAULT_PREFERENCES.display },

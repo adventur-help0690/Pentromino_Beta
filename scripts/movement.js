@@ -19,7 +19,7 @@ function rotatePiece(direction) {
     const key = `${from}>${to}`;
     const kicks = direction === 2
         ? ROTATION_180_KICKS[key]
-        : currentPiece.type === "I" ? I_KICKS[key] : JLSTZ_KICKS[key];
+        : currentPiece.type === "I" ? I_KICKS[key] : OTHER_KICKS[key];
     const wasGrounded = isGrounded();
 
     for (const [kickIndex, [kickX, kickY]] of kicks.entries()) {
