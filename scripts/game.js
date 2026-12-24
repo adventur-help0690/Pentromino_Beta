@@ -80,7 +80,7 @@ function beginGame() {
             }
         });
     }
-    bag = [];
+    bag = testing ? [...testBag] : [];
     queue = [];
     heldPiece = null;
     canHold = true;

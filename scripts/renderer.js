@@ -58,6 +58,16 @@ function renderBoard() {
             const visibleY = currentPiece.y + y - HIDDEN_ROWS;
             if (visibleY >= 0) drawCell(boardContext, currentPiece.x + x, visibleY, currentPiece.type, CELL_SIZE);
         }
+
+        const rotationCenter = getPieceRotationCenter(currentPiece.type);
+        const centerX = (currentPiece.x + rotationCenter + 0.5) * CELL_SIZE;
+        const centerY = (currentPiece.y + rotationCenter + 0.5 - HIDDEN_ROWS) * CELL_SIZE;
+        const color = PIECE_COLORS[currentPiece.type] || COLORS.G;
+        const [red, green, blue] = color.slice(1).match(/.{2}/g).map(channel => parseInt(channel, 16));
+        boardContext.fillStyle = `rgb(${Math.floor(red * 0.55)}, ${Math.floor(green * 0.55)}, ${Math.floor(blue * 0.55)})`;
+        boardContext.beginPath();
+        boardContext.arc(centerX, centerY, CELL_SIZE * 0.18, 0, Math.PI * 2);
+        boardContext.fill();
     }
 
 }
@@ -65,12 +75,12 @@ function renderBoard() {
 function drawPreview(context, canvas, type, color = PIECE_COLORS[type] || COLORS.G, spriteType = type) {
     context.clearRect(0, 0, canvas.width, canvas.height);
     if (!type) return;
-    const cells = PIECES[type];
+    const cells = pieceCells({ type, rotation: INITIAL_ROTATIONS[type] || 0 });
     const minX = Math.min(...cells.map(([x]) => x));
     const maxX = Math.max(...cells.map(([x]) => x));
     const minY = Math.min(...cells.map(([, y]) => y));
     const maxY = Math.max(...cells.map(([, y]) => y));
-    const size = 20;
+    const size = Math.min(20, canvas.width / (maxX - minX + 1), canvas.height / (maxY - minY + 1));
     const offsetX = (canvas.width - (maxX - minX + 1) * size) / 2;
     const offsetY = (canvas.height - (maxY - minY + 1) * size) / 2;
     for (const [x, y] of cells) {

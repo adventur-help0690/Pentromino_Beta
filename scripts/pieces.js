@@ -12,10 +12,6 @@ function refillBag() {
 }
 
 function takeFromBag() {
-    if (testing && testBag.length > 0) {
-        const testPiece = testBag.shift();
-        if (testPiece && PIECES[testPiece]) return testPiece;
-    }
     if (bag.length === 0) refillBag();
     return bag.shift();
 }
@@ -29,14 +25,18 @@ function makePiece(type) {
         type,
         x: 3,
         y: HIDDEN_ROWS - 2,
-        rotation: 0
+        rotation: INITIAL_ROTATIONS[type] || 0
     };
+}
+
+function getPieceRotationCenter(type) {
+    return PIECE_ROTATION_CENTERS[type] || 1;
 }
 
 function pieceCells(piece, rotation = piece.rotation) {
     let cells = PIECES[piece.type].map(([x, y]) => [x, y]);
     for (let turn = 0; turn < rotation; turn++) {
-        const pivot = piece.type === "I" ? 3 : 2;
+        const pivot = getPieceRotationCenter(piece.type) * 2;
         cells = cells.map(([x, y]) => [pivot - y, x]);
     }
     return cells;
